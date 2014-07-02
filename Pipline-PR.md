@@ -10,7 +10,7 @@ The Pipeline PR allows you to do exactly this: each Pipeline PR is associated wi
 
 When the containing pipeline is saved, only the PR with the specified URL is saved. When the containing pipeline is loaded again, the PR takes care of loading the nested pipeline from its URL again. 
 
-The Pipeline PR can also help with parametrization and configuration of the pipeline it loads: if the runtime parameter `configFileUrl` is specified, the information in that configuration file is used to set runtime parameters of the loaded pipeline, set java properties, enable or disable a PR in the pipeline, or to set document features. See [[Configuration File Format]]
+The Pipeline PR can also help with parametrization and configuration of the pipeline it loads: if the runtime parameter `configFileUrl` is specified, the information in that configuration file is used to set runtime parameters of the loaded pipeline, set java properties, enable or disable a PR in the pipeline, or to set document features. See [[Configuration File]]
 
 ## Init Time Parameters ##
 
@@ -18,7 +18,7 @@ The Pipeline PR can also help with parametrization and configuration of the pipe
 
 ## Runtime Parameters ##
 
-* `configFileUrl` (URL, no default): the file URL of a configuration that controls how to change the run-time parameters of the loaded pipeline, set document features etc. See [[Configuration File Format]]. If the java property `at.ofai.gate.modularpipelines.configFile` is non-empty, the value of this property will used instead of the the `configFileUrl` parameter. This allows a pipeline to get re-used with different configuration files.
+* `configFileUrl` (URL, no default): the file URL of a configuration that controls how to change the run-time parameters of the loaded pipeline, set document features etc. See [[Configuration File]]. If the java property `at.ofai.gate.modularpipelines.configFile` is non-empty, the value of this property will used instead of the the `configFileUrl` parameter. This allows a pipeline to get re-used with different configuration files.
 * `pipelineParameters` (FeatureMap, no default): this allows to specify key-value pairs that will be used to overwrite the run-time parameters of the PRs that are included in the loaded pipeline. The value of this parameter is a feature map of key/value pairs. Each key must specify the name of the PR and the name of the parameter to be overwritten in the form PRName->ParmName (PR name followed "->" followed by the parameter name). Note that case and whitespace is significant! The value is the representation of the parameter value that would be used directly with the respective PR. The overriding paramter is used for each run of the pipeline and after each run, the original settings are restored. The value for a parameter can contain variables which are replaced by actual values (this is not yet fully implemented and only at most one single variable can occur per parameter value at the moment). The possible variables are:
 * `$env{envvar}` where `envvar` is the name of an existing environment variable is replaced by the value of that environment variable
 * `$prop{propname}` where propname is the name of a java property is replaced by the value of that java property 
