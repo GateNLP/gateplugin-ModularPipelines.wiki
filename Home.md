@@ -17,6 +17,6 @@ You can find more information in the following Wiki pages:
 * [[Pipline PR]]: The "Pipeline" processing resource allows including sub-pipelines getting re-presented as processing resources in a main pipeline and allows setting run-time parameters and document features from a config file.
 * [[Parametrized Corpus Controller]]: A conditional corpus controller that can be configured from a config file.
 * [[SetParametersAndFeatures PR]]: a processing resource to set run-time parameters and document features from a config file.
-* [[Configuration File Format]]
+* [[Configuration File]]
 * Downloads: https://github.com/johann-petrak/gateplugin-modularpipelines/releases
 
