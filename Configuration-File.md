@@ -1,4 +1,4 @@
-# Configuration File Format #
+# Configuration File #
 
 The configuration file can be either a Java property file (support for this format may get discontinued in the future) or a <a href="http://en.wikipedia.org/wiki/YAML">YAML</a> file with simple settings in a specific format.
 
