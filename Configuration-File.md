@@ -15,6 +15,9 @@ where `<what>` specifies what should get changed, possible values are `prparm` (
 
 Note: YAML supports the conversion of values in the configuration file to Java objects. Therefore it can make a difference if you specify `12` or `"12"` or `true` or `"true"` for a parameter. 
 
+NOTE: in addition to the configuration file, the [[Parametrized Corpus Controller]] can also be parametrized using system properties of a specific format. All system properties that should affect the parametrized corpus controller must start with a prefix that can be set using the property "^at.ofai.gate.modularpipelines.propertyPrefix^". The default prefix is "^modularpipelines.^". The prefix must be followed by the name of what to set, e.g. "^prparm.^" and additional qualifying names, e.g. the controller name, processing resource name and parameter name for "^prparm.^".  By default, the additional qualifying names are also separated by a dot, but the separator can be changed by setting the property 
+"^at.ofai.gate.modularpipelines.separator^". The sections below describe the format of the property names for each kind of parametrization.
+
 ## PR Runtime Parameter ##
 
 ```
@@ -26,6 +29,8 @@ Note: YAML supports the conversion of values in the configuration file to Java o
 ```
 
 Runtime parameters are set everytime the execute() method for a pipeline is invoked. This is once for the whole corpus for the outermost pipeline, but once for each document for sub-pipelines.
+
+The equivalent format of the property name is "^modularpipelines.prparm.<controllerName>.<processingResourceName>.<runtimeParameterName>^"
 
 ## PR Init Parameter ##
 
