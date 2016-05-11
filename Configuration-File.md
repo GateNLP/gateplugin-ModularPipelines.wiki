@@ -43,6 +43,9 @@ The equivalent format of the property name is "`modularpipelines.prparm.<control
 ```
 This will only work when a parametrizable pipeline is loaded and a config file is specified for that pipeline. Init parameters will not get changed if the config file is changed for a loaded pipeline or if the `inheritconfig` setting is used to change the config file of sub-pipelines (this happens after the sub-pipelines are loaded, so too late to change the init parameters). 
 
+NOTE: this can be used to also set the init parameters of LRs and other resources needed by the pipeline
+(so "prname" is not the best name here). 
+
 Init parameters are set during the de-serialization of a pipeline file.
 
 The equivalent format of the property name is "`modularpipelines.prinit.<controllerName>.<processingResourceName>.<initParameterName>`"
