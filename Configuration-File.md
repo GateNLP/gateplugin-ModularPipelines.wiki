@@ -18,7 +18,7 @@ Note: YAML supports the conversion of values in the configuration file to Java o
 NOTE: in addition to the configuration file, the [[Parametrized Corpus Controller]] can also be parametrized using system properties of a specific format. All system properties that should affect the parametrized corpus controller must start with a prefix that can be set using the property "`at.ofai.gate.modularpipelines.propertyPrefix`". The default prefix is "`modularpipelines.`". The prefix must be followed by the name of what to set, e.g. "`prparm.`" and additional qualifying names, e.g. the controller name, processing resource name and parameter name for "`prparm.`".  By default, the additional qualifying names are also separated by a dot, but the separator can be changed by setting the property 
 "`at.ofai.gate.modularpipelines.separator`". The sections below describe the format of the property names for each kind of parametrization.
 
-The config file itself can be set using property `at.ofai.gate.modularpipelines.configFile`
+The config file itself can be set using property `at.ofai.gate.modularpipelines.configFile` (the value should be the path to the file, not a URL)
 
 ## PR Runtime Parameter ##
 
